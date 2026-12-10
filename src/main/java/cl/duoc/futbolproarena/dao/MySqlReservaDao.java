@@ -19,6 +19,8 @@ import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class MySqlReservaDao implements ReservaDao {
 
@@ -257,8 +259,8 @@ public class MySqlReservaDao implements ReservaDao {
         String codigo = rs.getString("codigo");
         String tipo = rs.getString("tipo_reserva");
         String equipo = rs.getString("nombre_equipo");
-        var fecha = rs.getDate("fecha_partido").toLocalDate();
-        var hora = rs.getTime("hora_inicio").toLocalTime();
+        LocalDate fecha = rs.getDate("fecha_partido").toLocalDate();
+        LocalTime hora = rs.getTime("hora_inicio").toLocalTime();
         TipoHorario horario = TipoHorario.valueOf(rs.getString("horario"));
         int cancha = rs.getInt("numero_cancha");
         EstadoReserva estado = EstadoReserva.valueOf(rs.getString("estado"));

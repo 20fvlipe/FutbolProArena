@@ -254,35 +254,46 @@ public class ReservaFormController {
     }
 
     private void actualizarVistaPrevia() {
-        try {
-            Cliente dummy = new Cliente("11111111-1", "Cliente", "999999999");
-            Reserva preview = construirReservaDesdeFormulario(dummy);
-            lblDuracionResumen.setText(preview.getDuracionMinutos() + " minutos (" + preview.getBloqueHorarioFormateado() + ")");
-
-            String rutActual = chkNuevoCliente.isSelected()
-                    ? txtRutCliente.getText().trim()
-                    : (cmbClientes.getValue() != null ? cmbClientes.getValue().getRut() : "");
-            boolean frecuente = reservaRepository != null
-                    && reservaRepository.esClienteFrecuente(rutActual, reservasExistentes);
-
-            int costo = preview.calcularCostoFinal(frecuente);
-            String nota = frecuente ? "Incluye 10% dcto. cliente frecuente" : "Tarifa normal";
-            lblVistaPreviaCosto.setText(String.format("Costo estimado: $%,d (%s)", costo, nota));
-        } catch (Exception ignored) {
+        if (dpFechaPartido.getValue() == null || cmbHoraInicio.getValue() == null
+                || cmbHorario.getValue() == null || cmbEstado.getValue() == null
+                || spnCancha.getValue() == null) {
+            return;
         }
+        if (rbFutbolito.isSelected() && (cmbDuracionFutbolito.getValue() == null || spnPetos.getValue() == null)) {
+            return;
+        }
+        if (rbFutbol11.isSelected() && (cmbCategoriaF11.getValue() == null
+                || cmbSuperficieF11.getValue() == null || spnCamarines.getValue() == null)) {
+            return;
+        }
+
+        Cliente dummy = new Cliente("11111111-1", "Cliente", "999999999");
+        Reserva preview = construirReservaDesdeFormulario(dummy);
+        lblDuracionResumen.setText(preview.getDuracionMinutos() + " minutos (" + preview.getBloqueHorarioFormateado() + ")");
+
+        String rutActual = chkNuevoCliente.isSelected()
+                ? txtRutCliente.getText().trim()
+                : (cmbClientes.getValue() != null ? cmbClientes.getValue().getRut() : "");
+        boolean frecuente = reservaRepository != null
+                && reservaRepository.esClienteFrecuente(rutActual, reservasExistentes);
+
+        int costo = preview.calcularCostoFinal(frecuente);
+        String nota = frecuente ? "Incluye 10% dcto. cliente frecuente" : "Tarifa normal";
+        lblVistaPreviaCosto.setText(String.format("Costo estimado: $%,d (%s)", costo, nota));
     }
 
     @FXML
     private void onGuardar() {
         try {
             Cliente clienteFinal;
-            if (chkNuevoCliente.isSelected()) {
+            boolean esClienteNuevo = chkNuevoCliente.isSelected();
+
+            if (esClienteNuevo) {
                 clienteFinal = new Cliente(
                         txtRutCliente.getText().trim().toUpperCase(),
                         txtNombreCliente.getText().trim(),
                         txtTelefonoCliente.getText().trim()
                 );
-                clienteRepository.registrarCliente(clienteFinal);
             } else {
                 clienteFinal = cmbClientes.getValue();
                 if (clienteFinal == null) {
@@ -291,6 +302,12 @@ public class ReservaFormController {
             }
 
             Reserva reserva = construirReservaDesdeFormulario(clienteFinal);
+            reservaRepository.validarReservaPrevia(reserva, reservaEnEdicion == null);
+
+            if (esClienteNuevo) {
+                clienteRepository.registrarCliente(clienteFinal);
+            }
+
             if (reservaEnEdicion == null) {
                 reservaRepository.registrarReserva(reserva);
             } else {

@@ -34,6 +34,14 @@ public class ReservaRepository {
         validarDisponibilidadCancha(nueva);
         reservaDao.insertar(nueva);
     }
+    public void validarReservaPrevia(Reserva reserva, boolean esNueva)
+            throws DatosInvalidosException, ReglaNegocioException, PersistenciaException {
+        validarDatosReserva(reserva, esNueva);
+        if (esNueva && reservaDao.buscarPorCodigo(reserva.getCodigo()).isPresent()) {
+            throw new ReglaNegocioException("El código " + reserva.getCodigo() + " ya está registrado.");
+        }
+        validarDisponibilidadCancha(reserva);
+    }
 
     public void actualizarReserva(Reserva editada)
             throws DatosInvalidosException, ReglaNegocioException, PersistenciaException {
