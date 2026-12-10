@@ -4,6 +4,10 @@
     -fx-background-color: #F2F5F3;
 }
 
+.label, .check-box, .radio-button {
+    -fx-text-fill: #1E2923;
+}
+
 .header-bar {
     -fx-background-color: #132A1E;
     -fx-padding: 14 20 14 20;
@@ -109,8 +113,15 @@
     -fx-border-radius: 6;
 }
 
-.table-view .column-header-background {
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
     -fx-background-color: #1E2923;
+}
+
+.table-view .column-header {
+    -fx-border-color: #2E3D35;
+    -fx-border-width: 0 1 0 0;
 }
 
 .table-view .column-header .label {

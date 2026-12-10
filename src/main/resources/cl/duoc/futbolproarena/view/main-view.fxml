@@ -49,17 +49,17 @@
 
             <TableView fx:id="tblReservas" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="85.0"/>
-                    <TableColumn fx:id="colModalidad" text="Modalidad" prefWidth="90.0"/>
-                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="160.0"/>
-                    <TableColumn fx:id="colRut" text="RUT" prefWidth="100.0"/>
-                    <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="150.0"/>
-                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="95.0"/>
-                    <TableColumn fx:id="colBloque" text="Bloque" prefWidth="105.0"/>
-                    <TableColumn fx:id="colCancha" text="Cancha" prefWidth="60.0"/>
-                    <TableColumn fx:id="colDetalle" text="Detalle y Extras" prefWidth="220.0"/>
-                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="90.0"/>
-                    <TableColumn fx:id="colTotal" text="Total Cobro" prefWidth="120.0"/>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="78.0"/>
+                    <TableColumn fx:id="colModalidad" text="Modalidad" prefWidth="82.0"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="145.0"/>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="92.0"/>
+                    <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="135.0"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="88.0"/>
+                    <TableColumn fx:id="colBloque" text="Bloque" prefWidth="95.0"/>
+                    <TableColumn fx:id="colCancha" text="Cancha" prefWidth="55.0"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle y Extras" prefWidth="195.0"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="85.0"/>
+                    <TableColumn fx:id="colTotal" text="Total Cobro" prefWidth="125.0"/>
                 </columns>
             </TableView>
         </VBox>

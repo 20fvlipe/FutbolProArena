@@ -69,34 +69,78 @@ public abstract class Reserva implements Facturable {
     public String generarResumenCobro(boolean esClienteFrecuente) {
         int subtotal = calcularCostoSinDescuento();
         int total = calcularCostoFinal(esClienteFrecuente);
-        String descTexto = esClienteFrecuente ? " | Dcto. frecuente 10%: -$" + String.format("%,d", subtotal - total) : "";
-        return String.format("%s [%s] | Bloque: %s (Tolerancia hasta %s) | %s | Subtotal: $\%,d\%s \vert{} Total:$%,d",
+        String descTexto = esClienteFrecuente
+                ? " | Dcto. frecuente 10%: -$" + String.format("%,d", subtotal - total)
+                : "";
+        return String.format(
+                "%s [%s] | Bloque: %s (Tolerancia hasta %s) | %s | Subtotal: $%,d",
                 codigo, getTipoModalidad(), getBloqueHorarioFormateado(),
-                getHoraLimiteTolerancia().format(HORA_FMT), getDetalleEspecifico(),
-                subtotal, descTexto, total);
+                getHoraLimiteTolerancia().format(HORA_FMT), getDetalleEspecifico(), subtotal)
+                + descTexto
+                + String.format(" | Total: $%,d", total);
     }
 
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
+    public String getCodigo() {
+        return codigo;
+    }
 
-    public Cliente getCliente() { return cliente; }
-    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
 
-    public String getNombreEquipo() { return nombreEquipo; }
-    public void setNombreEquipo(String nombreEquipo) { this.nombreEquipo = nombreEquipo; }
+    public Cliente getCliente() {
+        return cliente;
+    }
 
-    public LocalDate getFechaPartido() { return fechaPartido; }
-    public void setFechaPartido(LocalDate fechaPartido) { this.fechaPartido = fechaPartido; }
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
 
-    public LocalTime getHoraInicio() { return horaInicio; }
-    public void setHoraInicio(LocalTime horaInicio) { this.horaInicio = horaInicio; }
+    public String getNombreEquipo() {
+        return nombreEquipo;
+    }
 
-    public TipoHorario getHorario() { return horario; }
-    public void setHorario(TipoHorario horario) { this.horario = horario; }
+    public void setNombreEquipo(String nombreEquipo) {
+        this.nombreEquipo = nombreEquipo;
+    }
 
-    public int getNumeroCancha() { return numeroCancha; }
-    public void setNumeroCancha(int numeroCancha) { this.numeroCancha = numeroCancha; }
+    public LocalDate getFechaPartido() {
+        return fechaPartido;
+    }
 
-    public EstadoReserva getEstado() { return estado; }
-    public void setEstado(EstadoReserva estado) { this.estado = estado; }
+    public void setFechaPartido(LocalDate fechaPartido) {
+        this.fechaPartido = fechaPartido;
+    }
+
+    public LocalTime getHoraInicio() {
+        return horaInicio;
+    }
+
+    public void setHoraInicio(LocalTime horaInicio) {
+        this.horaInicio = horaInicio;
+    }
+
+    public TipoHorario getHorario() {
+        return horario;
+    }
+
+    public void setHorario(TipoHorario horario) {
+        this.horario = horario;
+    }
+
+    public int getNumeroCancha() {
+        return numeroCancha;
+    }
+
+    public void setNumeroCancha(int numeroCancha) {
+        this.numeroCancha = numeroCancha;
+    }
+
+    public EstadoReserva getEstado() {
+        return estado;
+    }
+
+    public void setEstado(EstadoReserva estado) {
+        this.estado = estado;
+    }
 }
