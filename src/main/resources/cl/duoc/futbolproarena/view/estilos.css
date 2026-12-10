@@ -1,0 +1,120 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F2F5F3;
+}
+
+.header-bar {
+    -fx-background-color: #132A1E;
+    -fx-padding: 14 20 14 20;
+    -fx-border-color: #1B6B3A;
+    -fx-border-width: 0 0 3 0;
+}
+
+.header-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #B7D3C2;
+    -fx-font-size: 12px;
+}
+
+.badge-promo {
+    -fx-background-color: #1B6B3A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11.5px;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 16;
+}
+
+.card-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 8;
+    -fx-border-color: #D5E0D9;
+    -fx-border-radius: 8;
+}
+
+.section-title {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #132A1E;
+}
+
+.footer-bar {
+    -fx-background-color: #132A1E;
+    -fx-padding: 10 20 10 20;
+}
+
+.footer-text {
+    -fx-text-fill: #E1ECE5;
+    -fx-font-size: 12px;
+}
+
+.footer-total {
+    -fx-text-fill: #52D681;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.btn-primary {
+    -fx-background-color: #1B6B3A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-primary:hover { -fx-background-color: #15552E; }
+
+.btn-dark {
+    -fx-background-color: #243029;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-dark:hover { -fx-background-color: #34443B; }
+
+.btn-secondary {
+    -fx-background-color: #E8EFEA;
+    -fx-text-fill: #132A1E;
+    -fx-font-weight: bold;
+    -fx-border-color: #9FB5A8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover { -fx-background-color: #D8E4DD; }
+
+.btn-danger {
+    -fx-background-color: #B91C1C;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.btn-danger:hover { -fx-background-color: #991B1B; }
+
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CFDAD3;
+    -fx-border-radius: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1E2923;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}

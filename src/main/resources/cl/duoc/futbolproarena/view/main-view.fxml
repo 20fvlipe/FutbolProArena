@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.futbolproarena.controller.MainController"
+            prefWidth="1220.0" prefHeight="690.0">
+
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="12.0">
+            <VBox spacing="2.0">
+                <Label text="FUTBOL PRO ARENA" styleClass="header-title"/>
+                <Label text="Sistema de Gestión de Reservas de Canchas — Futbolito y Fútbol 11"
+                       styleClass="header-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Cliente Frecuente: 10% dcto. desde 3 reservas" styleClass="badge-promo"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets top="14.0" right="18.0" bottom="14.0" left="18.0"/>
+            </padding>
+
+            <HBox styleClass="card-panel" alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="Buscar:" styleClass="section-title"/>
+                <TextField fx:id="txtBuscar" prefWidth="280.0"
+                           promptText="Código, cliente, RUT, equipo, modalidad o estado..."/>
+                <Button text="Limpiar" styleClass="btn-secondary" onAction="#onLimpiarBusqueda"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Reserva" styleClass="btn-primary" onAction="#onNuevaReserva"/>
+                <Button text="Editar" styleClass="btn-dark" onAction="#onEditarReserva"/>
+                <Button text="Avanzar Estado" styleClass="btn-secondary" onAction="#onAvanzarEstado"/>
+                <Button text="Eliminar" styleClass="btn-danger" onAction="#onEliminarReserva"/>
+            </HBox>
+
+            <TableView fx:id="tblReservas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="85.0"/>
+                    <TableColumn fx:id="colModalidad" text="Modalidad" prefWidth="90.0"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="160.0"/>
+                    <TableColumn fx:id="colRut" text="RUT" prefWidth="100.0"/>
+                    <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="150.0"/>
+                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="95.0"/>
+                    <TableColumn fx:id="colBloque" text="Bloque" prefWidth="105.0"/>
+                    <TableColumn fx:id="colCancha" text="Cancha" prefWidth="60.0"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle y Extras" prefWidth="220.0"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="90.0"/>
+                    <TableColumn fx:id="colTotal" text="Total Cobro" prefWidth="120.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer-bar" alignment="CENTER_LEFT" spacing="14.0">
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label fx:id="lblDetalleSeleccion"
+                       text="Selecciona una reserva en la tabla para ver el detalle de cobro."
+                       styleClass="footer-text"/>
+                <Label fx:id="lblContador" text="Mostrando 0 de 0 reservas" styleClass="footer-text"/>
+            </VBox>
+            <Separator orientation="VERTICAL"/>
+            <Label fx:id="lblTotalGeneral" text="Total en reservas: $0" styleClass="footer-total"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
