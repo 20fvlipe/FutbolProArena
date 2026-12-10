@@ -163,7 +163,7 @@
                                 </columnConstraints>
 
                                 <Label text="Superficie:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                                <Label text="Pasto sintético (fijo)"
+                                <Label text="Pasto sintético"
                                        style="-fx-text-fill: #3E4742; -fx-font-style: italic;"
                                        GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
