@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: futbolpro-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: RootPassword2026
+      MYSQL_DATABASE: futbol_pro_arena
+      MYSQL_USER: futbol_app
+      MYSQL_PASSWORD: FutbolPro2026
+    ports:
+      - "3307:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - futbolpro_mysql_data:/var/lib/mysql
+
+volumes:
+  futbolpro_mysql_data:
