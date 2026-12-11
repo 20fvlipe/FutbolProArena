@@ -11,5 +11,5 @@ Aplicación de escritorio desarrollada en **Java 21**, **JavaFX 21** y **MySQL 8
 
 ## Ejecución
 1. Levantar MySQL en Docker: `docker compose up -d`
-2. Cargar esquema y datos (`sql/01_crear_futbolproarena.sql` y `sql/02_poblar_futbolproarena.sql`) en `futbol_pro_arena` (`127.0.0.1:3307`, usuario `futbol_app`, clave `FutbolPro2026`).
+2. Cargar esquema y datos (`sql/01_crear_futbolproarena.sql` y `sql/02_poblar_futbolproarena.sql`) en `futbol_pro_arena` (`127.0.0.1:3307`, usuario `futbol_app`, clave `FutbolProArena2026`).
 3. Ejecutar desde IntelliJ con Maven (`javafx:run`) o ejecutando `cl.duoc.futbolproarena.App`.

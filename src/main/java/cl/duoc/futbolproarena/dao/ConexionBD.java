@@ -9,7 +9,7 @@ import java.sql.SQLException;
 public final class ConexionBD {
     private static final String URL = "jdbc:mysql://127.0.0.1:3307/futbol_pro_arena?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago&characterEncoding=UTF-8";
     private static final String USER = "futbol_app";
-    private static final String PASSWORD = "FutbolPro2026";
+    private static final String PASSWORD = "FutbolProArena2026";
 
     private ConexionBD() {
     }

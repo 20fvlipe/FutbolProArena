@@ -50,7 +50,7 @@ public class ReservaFormController {
     @FXML private DatePicker dpFechaPartido;
     @FXML private ComboBox<LocalTime> cmbHoraInicio;
     @FXML private Spinner<Integer> spnCancha;
-    @FXML private ComboBox<TipoHorario> cmbHorario;
+    @FXML private Label lblHorario;
     @FXML private ComboBox<EstadoReserva> cmbEstado;
     @FXML private Label lblDuracionResumen;
 
@@ -79,9 +79,6 @@ public class ReservaFormController {
         spnCancha.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 8, 1));
         spnPetos.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 14, 0));
         spnCamarines.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 2, 0));
-
-        cmbHorario.setItems(FXCollections.observableArrayList(TipoHorario.values()));
-        cmbHorario.getSelectionModel().select(TipoHorario.DIURNO);
 
         cmbEstado.setItems(FXCollections.observableArrayList(EstadoReserva.values()));
         cmbEstado.getSelectionModel().select(EstadoReserva.PENDIENTE);
@@ -115,13 +112,10 @@ public class ReservaFormController {
         });
 
         cmbHoraInicio.valueProperty().addListener((obs, a, b) -> {
-            if (b != null) {
-                cmbHorario.getSelectionModel().select(b.getHour() >= 18 ? TipoHorario.NOCTURNO : TipoHorario.DIURNO);
-            }
+            actualizarTramoTarifario();
             actualizarVistaPrevia();
         });
 
-        cmbHorario.valueProperty().addListener((obs, a, b) -> actualizarVistaPrevia());
         cmbDuracionFutbolito.valueProperty().addListener((obs, a, b) -> actualizarVistaPrevia());
         spnPetos.valueProperty().addListener((obs, a, b) -> actualizarVistaPrevia());
         cmbCategoriaF11.valueProperty().addListener((obs, a, b) -> actualizarVistaPrevia());
@@ -130,6 +124,7 @@ public class ReservaFormController {
         chkArbitro.selectedProperty().addListener((obs, a, b) -> actualizarVistaPrevia());
 
         actualizarEstadoPanelesModalidad();
+        actualizarTramoTarifario();
     }
 
     public void inicializarDatos(ClienteRepository clienteRepo, ReservaRepository reservaRepo,
@@ -159,7 +154,6 @@ public class ReservaFormController {
             dpFechaPartido.setValue(reservaEditar.getFechaPartido());
             cmbHoraInicio.getSelectionModel().select(reservaEditar.getHoraInicio());
             spnCancha.getValueFactory().setValue(reservaEditar.getNumeroCancha());
-            cmbHorario.getSelectionModel().select(reservaEditar.getHorario());
             cmbEstado.getSelectionModel().select(reservaEditar.getEstado());
 
             if (reservaEditar instanceof ReservaFutbolito rf) {
@@ -175,6 +169,7 @@ public class ReservaFormController {
             }
             actualizarEstadoPanelesModalidad();
         }
+        actualizarTramoTarifario();
         actualizarVistaPrevia();
     }
 
@@ -255,8 +250,7 @@ public class ReservaFormController {
 
     private void actualizarVistaPrevia() {
         if (dpFechaPartido.getValue() == null || cmbHoraInicio.getValue() == null
-                || cmbHorario.getValue() == null || cmbEstado.getValue() == null
-                || spnCancha.getValue() == null) {
+                || cmbEstado.getValue() == null || spnCancha.getValue() == null) {
             return;
         }
         if (rbFutbolito.isSelected() && (cmbDuracionFutbolito.getValue() == null || spnPetos.getValue() == null)) {
@@ -330,7 +324,7 @@ public class ReservaFormController {
         String equipo = txtEquipo.getText().trim();
         LocalDate fecha = dpFechaPartido.getValue();
         LocalTime hora = cmbHoraInicio.getValue();
-        TipoHorario horario = cmbHorario.getValue();
+        TipoHorario horario = obtenerHorarioAutomatico();
         int cancha = spnCancha.getValue();
         EstadoReserva estado = cmbEstado.getValue();
 
@@ -346,6 +340,13 @@ public class ReservaFormController {
             return new ReservaFutbol11(codigo, cliente, equipo, fecha, hora, horario, cancha, estado,
                     cat, sup, arbitro, camarines);
         }
+    }
+    private TipoHorario obtenerHorarioAutomatico() {
+        return TipoHorario.desdeHora(cmbHoraInicio.getValue());
+    }
+
+    private void actualizarTramoTarifario() {
+        lblHorario.setText(obtenerHorarioAutomatico().getEtiqueta());
     }
 
     @FXML

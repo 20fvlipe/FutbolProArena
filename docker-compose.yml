@@ -4,7 +4,7 @@ services:
     container_name: futbolpro-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: RootPassword2026
+      MYSQL_ROOT_PASSWORD: FutbolProArena2026
       MYSQL_DATABASE: futbol_pro_arena
       MYSQL_USER: futbol_app
       MYSQL_PASSWORD: FutbolPro2026

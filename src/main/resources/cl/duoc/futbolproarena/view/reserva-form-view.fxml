@@ -121,8 +121,10 @@
                                  GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
                         <Label text="Tramo tarifario:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
-                        <ComboBox fx:id="cmbHorario" prefWidth="200.0"
-                                  GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                        <Label fx:id="lblHorario" text="Diurno (08:00 - 17:59)"
+                               style="-fx-font-weight: bold; -fx-text-fill: #132A1E;"
+                               GridPane.rowIndex="2" GridPane.columnIndex="3"/>
 
                         <Label text="Estado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                         <ComboBox fx:id="cmbEstado" prefWidth="215.0"

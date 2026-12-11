@@ -9,6 +9,7 @@ import cl.duoc.futbolproarena.model.Facturable;
 import cl.duoc.futbolproarena.model.Reserva;
 import cl.duoc.futbolproarena.model.ReservaFutbol11;
 import cl.duoc.futbolproarena.model.ReservaFutbolito;
+import cl.duoc.futbolproarena.model.TipoHorario;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -122,6 +123,11 @@ public class ReservaRepository {
         if (r.getHoraInicio() == null) {
             throw new DatosInvalidosException("Debes seleccionar la hora de inicio.");
         }
+        if (r.getHoraInicio() == null) {
+            throw new DatosInvalidosException("Debes seleccionar la hora de inicio.");
+        }
+        r.setHorario(TipoHorario.desdeHora(r.getHoraInicio()));
+
         if (r.getNumeroCancha() < 1 || r.getNumeroCancha() > 8) {
             throw new DatosInvalidosException("El número de cancha debe estar entre 1 y 8.");
         }

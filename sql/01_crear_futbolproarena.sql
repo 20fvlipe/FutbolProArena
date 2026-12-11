@@ -66,6 +66,6 @@ CREATE TABLE reserva_futbol11 (
                                   CONSTRAINT chk_futbol11_camarines CHECK (cantidad_camarines BETWEEN 0 AND 2)
 ) ENGINE = InnoDB;
 
-CREATE USER IF NOT EXISTS 'futbol_app'@'%' IDENTIFIED BY 'FutbolPro2026';
+CREATE USER IF NOT EXISTS 'futbol_app'@'%' IDENTIFIED BY 'FutbolProArena2026';
 GRANT SELECT, INSERT, UPDATE, DELETE ON futbol_pro_arena.* TO 'futbol_app'@'%';
 FLUSH PRIVILEGES;
